@@ -1,0 +1,15 @@
+[project]
+name = "sklearn"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "scikit-learn>=1.8.0",
+]
+
+[dependency-groups]
+dev = [
+    "boto3>=1.42.9",
+    "requests>=2.32.5",
+]

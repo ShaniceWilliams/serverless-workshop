@@ -1,0 +1,20 @@
+#!/bin/bash
+
+ECR_URL=245324547078.dkr.ecr.eu-west-2.amazonaws.com
+REPO_URL=${ECR_URL}/clothing-pytorch-lambda
+REMOTE_IMAGE_TAG="${REPO_URL}:v1"
+LOCAL_IMAGE=clothing-pytorch-lambda
+
+
+aws ecr get-login-password \
+  --region "eu-west-2" \
+| docker login \
+  --username AWS \
+  --password-stdin ${ECR_URL}
+
+
+docker build -t ${LOCAL_IMAGE} .
+docker tag ${LOCAL_IMAGE} ${REMOTE_IMAGE_TAG}
+docker push ${REMOTE_IMAGE_TAG}
+
+echo "Container pushed to ECR"
